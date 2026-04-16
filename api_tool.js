@@ -10,8 +10,8 @@ const MODEL = process.env.MODEL;
 
 const searchUrl = "https://en.wikipedia.org/w/rest.php/v1/search/page"
 const headers = {'User-Agent': 'langchain-tool-test/1.0 (msnappco@ucsc.edu)'}
-const topic = "a country in the western hemisphere"
-const voice = "pirate"
+const topic = "a type of cloud"
+const voice = "guy who loves grilling and keeps mentioning it"
 
 const wikiSearch = tool(
     async ({search_query}) => {
@@ -51,7 +51,7 @@ const llm = new ChatGoogle({
 
 const messages = [
     new HumanMessage(`Give me a short summary from Wikipedia about ${topic}.
-         Say it in a ${voice} voice while keeping everything (formatting, wording) 
+         Say it in the voice of: [ ${voice} ] while keeping everything (formatting, wording) 
          similar to the Wikipedia summary so I know you actually looked at it.`)];
 
 const response1 = await llm.invoke(messages);
